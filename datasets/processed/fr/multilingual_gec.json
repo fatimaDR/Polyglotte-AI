@@ -1,0 +1,65 @@
+[
+    {
+        "language": "fr",
+        "incorrect": "Ce n'est pas une bonne voiture mais c'est toujours une voitures.",
+        "correct": "Ce n'est pas une bonne voiture mais c'est toujours une voiture.",
+        "error_type": "PluralSingularNounDestroyer",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "En 1933-1934, elle plaide auprès du président pour un adhésion des États-Unis à l'",
+        "correct": "En 1933-1934, elle plaide auprès du président pour une adhésion des États-Unis à l'",
+        "error_type": "GenderDeterminerDestroyer",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "Il est très importante de parler une langue étrangère.",
+        "correct": "Il est très important de parler une langue étrangère.",
+        "error_type": "AdjectiveGenderChangeDestroyer",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "Il finissent sa saison 2017-2018 avec une moyenne 6,8 points, 3,8 rebonds et 1,2 en passes décisives.",
+        "correct": "Il finit sa saison 2017-2018 avec une moyenne 6,8 points, 3,8 rebonds et 1,2 en passes décisives.",
+        "error_type": "FrVerbNumberChanger",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "Joseph-Cléophas Saindon fut la fondateur de le paroisse et son premier curé de 1896 à 1941 (voir paragraphe Histoire de le paroisse ci-dessous pour plus d'informations).",
+        "correct": "Joseph-Cléophas Saindon fut le fondateur de la paroisse et son premier curé de 1896 à 1941 (voir paragraphe Histoire de la paroisse ci-dessous pour plus d'informations).",
+        "error_type": "GenderDeterminerDestroyer",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "Le chapiteau est d'un style dorique, cependant ce style dorique est plus raffiné que dans l'art grec classique : l'échine, surmontant une petit frise moulurée, est orné de motifs d'oves et de rais-de-cœur (entre deux).",
+        "correct": "Le chapiteau est d'un style dorique, cependant ce style dorique est plus raffiné que dans l'art grec classique : l'échine, surmontant une petite frise moulurée, est orné de motifs d'oves et de rais-de-cœur (entre deux).",
+        "error_type": "AdjectiveGenderChangeDestroyer",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "Le fatimide général envahit l'émirat, vainc une byzantine force dirigée par le dux d'",
+        "correct": "Le général fatimide envahit l'émirat, vainc une force byzantine dirigée par le dux d'",
+        "error_type": "AdjectiveMisplacerDestroyer",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "Le propriétaires du la ferme Walserhof, la famille Walser, reçurent, entre autres, après la guerre une lettre du remerciement du la part du l’",
+        "correct": "Les propriétaires de la ferme Walserhof, la famille Walser, reçurent, entre autres, après la guerre une lettre de remerciement de la part de l’",
+        "error_type": "ContractionsDestroyer,PluralDeterminerDestroyer",
+        "level": "A2"
+    },
+    {
+        "language": "fr",
+        "incorrect": "Les lune était observée par cette porte afin d’annoncer les début du mois Hégirien), et Bab El Khmer.",
+        "correct": "La lune était observée par cette porte afin d’annoncer le début du mois Hégirien), et Bab El Khmer.",
+        "error_type": "PluralDeterminerDestroyer",
+        "level": "A2"
+    }
+]

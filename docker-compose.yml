@@ -1,0 +1,63 @@
+version: "3.9"
+
+services:
+
+  # ── MySQL 8.0 ────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: polyglotte_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE:      polyglotte_db
+      MYSQL_USER:          polyglotte_user
+      MYSQL_PASSWORD:      polyglotte_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_secret"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Python FastAPI AI microservice ───────────────────────────────────────
+  ai-service:
+    build:
+      context: ./python-ai-service
+      dockerfile: Dockerfile
+    container_name: polyglotte_ai
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      GEMINI_API_KEY:      ${GEMINI_API_KEY}        # loaded from host env or .env file
+      GEMINI_MODEL:        gemini-2.0-flash
+      ELEVENLABS_API_KEY:  ${ELEVENLABS_API_KEY:-}   # optional
+      WHISPER_MODEL:       small
+    depends_on:
+      - mysql
+
+  # ── Symfony 8.0 application ─────────────────────────────────────────────
+  symfony:
+    build:
+      context: ./PolyglotteAI
+      dockerfile: Dockerfile
+    container_name: polyglotte_symfony
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV:       prod
+      APP_SECRET:    change_this_in_production
+      DATABASE_URL:  "mysql://polyglotte_user:polyglotte_pass@mysql:3306/polyglotte_db?serverVersion=8.0&charset=utf8mb4"
+      AI_SERVICE_URL: http://ai-service:8001
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+
+volumes:
+  mysql_data:

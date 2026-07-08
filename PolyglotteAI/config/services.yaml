@@ -1,0 +1,20 @@
+parameters:
+
+services:
+    # Default config for services in *this* file
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # Auto-register all classes in src/ as services
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # Explicit wiring for AIGatewayService — inject the env var as a scalar
+    App\Service\AIGatewayService:
+        arguments:
+            $aiServiceUrl: '%env(AI_SERVICE_URL)%'
